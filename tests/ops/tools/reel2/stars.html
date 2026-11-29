@@ -1,0 +1,92 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8">
+<!-- ريل «سماء النجوم»: سماء ليلية بنجوم تومض، بطاقة تقييم الزيارة في تطبيق المريض تمتلئ نجومها ثم تطير نجمة إلى السماء،
+     النجوم تتصل لترسم كوكبة على شكل خط نبض، ومتوسط التقييم يظهر ← الشعار. الإعداد في cfg.js (CFG). لا تعليقات مكتوبة بأصوات مرضى. -->
+<style>
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-00FF}
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-latin-500-normal.woff2);font-weight:500;unicode-range:U+0000-00FF}
+@font-face{font-family:K;src:url(fntfiles/reem-kufi-arabic-600-normal.woff2);font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:clip;font-family:P,sans-serif;background:#070b24;color:#fff}
+#R{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1200px 900px at 50% 110%,#2a1f5c 0%,#0d1238 45%,#070b24 75%)}
+#sky{position:absolute;inset:0}
+#sky i{position:absolute;border-radius:50%;background:#fff}
+#hill{position:absolute;left:-100px;right:-100px;bottom:-260px;height:520px;border-radius:50%;background:#050717}
+#cap{position:absolute;top:110px;left:60px;right:60px;text-align:center;font-size:70px;font-weight:700;line-height:1.3;z-index:10;text-shadow:0 0 30px rgba(140,120,255,.6)}
+#cap b{color:#ffd76a}
+#cons{position:absolute;inset:0;z-index:4}
+#card{position:absolute;left:90px;right:90px;top:1150px;border-radius:44px;background:#fff;color:#1d2340;padding:44px 40px;text-align:center;z-index:6;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#card h4{font-size:54px;line-height:1.4}
+#card .st{display:flex;justify-content:center;gap:18px;margin-top:30px;direction:rtl}
+#card .st span{font-size:120px;line-height:1;color:#dfe3ee}
+#card .st span.on{color:#ffc83d;text-shadow:0 0 20px rgba(255,200,61,.6)}
+#card small{display:block;font-size:30px;color:#8a90a8;margin-top:20px}
+#fly{position:absolute;font-size:90px;color:#ffd76a;z-index:7;opacity:0;text-shadow:0 0 30px #ffd76a}
+#avg{position:absolute;left:0;right:0;top:1250px;text-align:center;opacity:0;z-index:6}
+#avg b{display:block;font-size:200px;line-height:1;direction:ltr;color:#ffd76a;text-shadow:0 0 50px rgba(255,215,106,.6)}
+#avg span{font-size:46px;color:#c9c6ff}
+#avg em{display:block;font-style:normal;font-size:30px;color:#8b88c9;margin-top:14px}
+#title{position:absolute;inset:0;z-index:30;display:grid;place-items:center;text-align:center;background:transparent}
+#title div{font-size:100px;font-weight:700;line-height:1.3;text-shadow:0 0 40px rgba(140,120,255,.7)}
+#title b{color:#ffd76a}
+#logo{position:absolute;left:0;right:0;top:560px;text-align:center;display:none;z-index:20}
+#mk{width:240px;height:240px;margin:0 auto;border-radius:64px;background:#14b8a6;display:grid;place-items:center;box-shadow:0 0 90px rgba(20,184,166,.5)}
+#nm{font-family:K;font-size:150px;margin-top:30px}
+#sl{font-size:58px;margin-top:16px;font-weight:700}
+#fr{display:inline-block;margin-top:70px;background:#ffd76a;color:#1d2340;font-size:52px;font-weight:700;padding:18px 44px;border-radius:99px}
+#url{font-size:48px;margin-top:44px;direction:ltr;font-weight:700;color:#9be7e0}
+</style></head><body><div id="R">
+<div id="sky"></div>
+<svg id="cons" width="1080" height="1920"><path id="cl" d="" fill="none" stroke="rgba(255,236,170,.75)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" style="filter:drop-shadow(0 0 10px rgba(255,215,106,.8))"/><g id="cs"></g></svg>
+<div id="hill"></div>
+<div id="cap"></div>
+<div id="card"><h4></h4><div class="st"></div><small></small></div>
+<div id="fly">★</div>
+<div id="avg"><b></b><span></span><em></em></div>
+<div id="title"><div></div></div>
+<div id="logo"><div id="mk"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path id="pl" d="M2 12h4l2.5-6 4 12 3-9 2 3h4.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div><div id="nm">نبض</div><div id="sl"></div><div id="fr">🎁 جرّبوه مجاناً 14 يوماً</div><div id="url">nabd.sy</div></div>
+</div>
+<script src="cfg.js"></script>
+<script>
+const C=CFG,$=s=>document.querySelector(s),B=60/C.bpm;
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), io=x=>{x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, back=x=>{x=Math.max(0,Math.min(1,x));const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}, cl=x=>Math.max(0,Math.min(1,x));
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const bg=Array.from({length:160},()=>{const i=document.createElement("i");const s=1+rnd()*3.5;Object.assign(i.style,{left:rnd()*1080+"px",top:rnd()*1500+"px",width:s+"px",height:s+"px"});$("#sky").appendChild(i);return {i,ph:rnd()*6,sp:1+rnd()*3};});
+$("#title div").innerHTML=C.title; $("#card h4").textContent=C.ask; $("#card small").textContent=C.note; $("#sl").textContent=C.slogan;
+$("#card .st").innerHTML="★★★★★".split("").map(s=>`<span>${s}</span>`).join("");
+const stars=[...document.querySelectorAll("#card .st span")];
+// الكوكبة على شكل خط النبض (إحداثيات بالبكسل)
+const P=C.cons; $("#cl").setAttribute("d",P.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(" "));
+$("#cs").innerHTML=P.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="0" fill="#fff6d6"/>`).join(""); const cdots=[...document.querySelectorAll("#cs circle")];
+$("#avg b").textContent=C.avg; $("#avg span").textContent=C.avgL; $("#avg em").textContent=C.ex;
+// الخط الزمني (3/4: وحدة البار = 3 ضربات)
+const BAR=3*B, R0=C.titleBars*BAR, rateT=C.rates.map((_,i)=>R0+i*C.rateBars*BAR), CON=R0+C.rates.length*C.rateBars*BAR, AVG=CON+2*BAR, LOGO=AVG+C.avgBars*BAR, TOTAL=LOGO+C.endBars*BAR;
+const starT=[]; rateT.forEach((t0,i)=>{for(let k=0;k<C.rates[i];k++) starT.push(t0+.35*BAR+k*.2);});
+const flyT=rateT.map((t0,i)=>t0+.35*BAR+C.rates[i]*.2+.25);
+window.TOTAL=TOTAL; window.EVENTS={bpm:C.bpm,total:TOTAL,rates:rateT,stars:starT,flies:flyT,cons:CON,dots:cdots.map((_,i)=>CON+i*(2*BAR/cdots.length)),avg:AVG,logo:LOGO};
+function render(t){
+  bg.forEach(s=>s.i.style.opacity=.25+.75*(.5+.5*Math.sin(t*s.sp+s.ph)));
+  const ti=$("#title"), tf=cl((t-R0+.25)*4); ti.style.opacity=1-tf; ti.style.display=tf>=1?"none":"grid";
+  // بطاقة التقييم: تمتلئ النجوم ثم تُفرغ للتقييم التالي
+  const cd=$("#card"), k=rateT.filter(x=>t>=x).length-1; const show=k>=0&&t<CON;
+  cd.style.opacity=show?1:(t>=CON?1-ease((t-CON)*3):0); cd.style.transform=`translateY(${k<0?600:t>=CON?ease((t-CON)*3)*600:(1-back((t-R0)*2))*600}px)`;
+  if(k>=0){const a=t-rateT[k]; stars.forEach((s,i)=>{const on=i<C.rates[k]&&a>=.35*BAR+i*.2&&t<rateT[k]+C.rateBars*BAR-.15; s.className=on?"on":""; s.style.transform=on&&a<.35*BAR+i*.2+.25?`scale(${1+.4*(1-(a-.35*BAR-i*.2)/.25)})`:"none";});}
+  // النجمة تطير إلى موقعها في الكوكبة
+  const fl=$("#fly"); let fv=0;
+  flyT.forEach((f,i)=>{const a=t-f; if(a>=0&&a<.8){const p=io(a/.8); const tx=P[i*2][0], ty=P[i*2][1]; fl.style.left=(500+(tx-500)*p)+"px"; fl.style.top=(1280+(ty-1280)*p-Math.sin(p*Math.PI)*200)+"px"; fl.style.transform=`scale(${1-.6*p}) rotate(${p*360}deg)`; fv=1-cl((a-.65)*7);}});
+  fl.style.opacity=fv;
+  // نقاط الكوكبة والخطوط
+  cdots.forEach((d,i)=>{const lit=flyT.some((f,j)=>j*2===i&&t>=f+.8); const a=t-(CON+i*(2*BAR/cdots.length)); const r=lit?10:a>0?9*back(a*4):0; d.setAttribute("r",(r*(1+.15*Math.sin(t*5+i))).toFixed(1));});
+  $("#cl").style.strokeDashoffset=1-cl((t-CON)/(2*BAR));
+  // المتوسط
+  const av=$("#avg"), aa=t-AVG; av.style.opacity=aa>0&&t<LOGO+.3?ease(aa*3)*(1-cl((t-LOGO)*4)):0; av.style.transform=`scale(${aa>0?.8+.2*back(aa*2):.8})`;
+  $("#cons").style.opacity=t<LOGO?1:1-ease((t-LOGO)*3)*.6;
+  const cs=C.caps.filter(c=>t>=eval(c.at)); const c=cs[cs.length-1], cp=$("#cap");
+  if(c&&t<LOGO){cp.innerHTML=c.t; const a=t-eval(c.at); cp.style.opacity=ease(a*4); cp.style.transform=`translateY(${(1-ease(a*4))*30}px)`;} else cp.style.opacity=0;
+  const lg=t-LOGO, L=$("#logo"); L.style.display=lg>0?"block":"none";
+  if(lg>0){$("#mk").style.transform=`scale(${back(lg*2)})`; $("#pl").style.strokeDashoffset=1-ease((lg-.2)/1);
+    [["#nm",.4],["#sl",.9],["#fr",1.5],["#url",2.0]].forEach(([s,d])=>{const e=$(s),x=ease((lg-d)*2.5);e.style.opacity=x;e.style.transform=`translateY(${(1-x)*40}px)`});}
+}
+window.render=render;
+</script></body></html>
