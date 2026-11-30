@@ -1,0 +1,72 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8">
+<!-- ريل «المجلة»: غلاف مجلة تحريري بخطوط كبيرة، ثم صفحات تنقلب (ثلاثي الأبعاد) كل صفحة موضوع صحي بنصائحه كما هي في تطبيق المريض،
+     وشريط الاختصاص لكل صفحة، وتنبيه «معلومات عامة» ← الشعار. الإعداد في cfg.js (CFG) -->
+<style>
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-00FF}
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-latin-500-normal.woff2);font-weight:500;unicode-range:U+0000-00FF}
+@font-face{font-family:K;src:url(fntfiles/reem-kufi-arabic-600-normal.woff2);font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:clip;font-family:P,sans-serif;background:#d9d2c3;color:#1a1a1a}
+#R{position:absolute;inset:0;overflow:hidden;background:#d9d2c3}
+#cap{position:absolute;top:90px;left:60px;right:60px;text-align:center;font-size:62px;font-weight:700;line-height:1.3;z-index:10}
+#cap b{background:#ff5a36;color:#fff;padding:0 14px}
+#book{position:absolute;left:110px;right:110px;top:330px;height:1350px;perspective:2600px}
+.pg{position:absolute;inset:0;background:#fbf8f1;transform-origin:100% 50%;box-shadow:-10px 20px 50px rgba(0,0,0,.25);backface-visibility:hidden;overflow:hidden;padding:70px 64px}
+.pg .kick{display:inline-block;font-size:34px;font-weight:700;color:#fff;padding:8px 22px}
+.pg h2{font-size:110px;line-height:1.08;margin-top:40px;letter-spacing:-1px}
+.pg .rule{height:10px;background:#1a1a1a;margin:40px 0}
+.pg ul{list-style:none}
+.pg li{font-size:46px;font-weight:500;line-height:1.45;padding:18px 0 18px 0;border-bottom:3px solid #e6dfcf;display:flex;gap:22px}
+.pg li b{font-size:46px;flex:0 0 60px;color:#ff5a36}
+.pg .num{position:absolute;bottom:40px;left:64px;font-size:30px;color:#999;direction:ltr}
+#cover{background:#ff5a36;color:#fff}
+#cover .mast{font-family:K;font-size:200px;line-height:1}
+#cover .iss{font-size:36px;font-weight:700;letter-spacing:4px;direction:ltr;text-align:right;margin-top:10px;opacity:.85}
+#cover h1{font-size:120px;line-height:1.1;margin-top:120px}
+#cover .tl{margin-top:60px;font-size:44px;font-weight:700;line-height:1.6}
+#cover .tl span{display:block;border-top:4px solid rgba(255,255,255,.5);padding:12px 0}
+#disc{position:absolute;left:0;right:0;bottom:120px;text-align:center;font-size:34px;color:#5c5446;z-index:10;opacity:0}
+#logo{position:absolute;inset:0;z-index:40;display:none;text-align:center;padding-top:520px;background:#d9d2c3}
+#mk{width:240px;height:240px;margin:0 auto;border-radius:64px;background:#14b8a6;display:grid;place-items:center}
+#nm{font-family:K;font-size:150px;margin-top:30px;color:#0d3b37}
+#sl{font-size:58px;margin-top:16px;font-weight:700}
+#fr{display:inline-block;margin-top:70px;background:#ff5a36;color:#fff;font-size:52px;font-weight:700;padding:18px 44px}
+#url{font-size:48px;margin-top:44px;direction:ltr;font-weight:700;color:#0d6b66}
+</style></head><body><div id="R">
+<div id="cap"></div>
+<div id="book"></div>
+<div id="disc"></div>
+<div id="logo"><div id="mk"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path id="pl" d="M2 12h4l2.5-6 4 12 3-9 2 3h4.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div><div id="nm">نبض</div><div id="sl"></div><div id="fr">🎁 جرّبوه مجاناً 14 يوماً</div><div id="url">nabd.sy</div></div>
+</div>
+<script src="cfg.js"></script>
+<script>
+const C=CFG,$=s=>document.querySelector(s),B=60/C.bpm;
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), io=x=>{x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, back=x=>{x=Math.max(0,Math.min(1,x));const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}, cl=x=>Math.max(0,Math.min(1,x));
+const bk=$("#book");
+// الصفحات تُكدّس: الغلاف فوق، ثم المقالات بالترتيب
+const pages=[];
+C.arts.slice().reverse().forEach((a,ri)=>{const i=C.arts.length-1-ri; const d=document.createElement("div");d.className="pg";
+  d.innerHTML=`<span class="kick" style="background:${a.col}">${a.sp}</span><h2>${a.t}</h2><div class="rule"></div><ul>${a.tips.map((x,k)=>`<li><b>${k+1}</b><span>${x}</span></li>`).join("")}</ul><div class="num">${i+2} / ${C.arts.length+1}</div>`;bk.appendChild(d);pages.unshift(d);});
+const cv=document.createElement("div");cv.className="pg";cv.id="cover";cv.innerHTML=`<div class="mast">صحتك</div><div class="iss">${C.issue}</div><h1>${C.coverH}</h1><div class="tl">${C.arts.map(a=>`<span>← ${a.t}</span>`).join("")}</div>`;bk.appendChild(cv);pages.unshift(cv);
+$("#disc").textContent=C.disc; $("#sl").textContent=C.slogan;
+// الخط الزمني
+const COV=C.coverB*B, flipT=pages.slice(0,-1).map((_,i)=>COV+i*C.pageB*B), END=COV+(pages.length-1)*C.pageB*B+C.pageB*B*.6, LOGO=END+1*B, TOTAL=LOGO+C.endB*B;
+window.TOTAL=TOTAL; window.EVENTS={bpm:C.bpm,total:TOTAL,flips:flipT,logo:LOGO};
+function render(t){
+  // دخول الغلاف
+  const ca=ease(t*2); bk.style.transform=`translateY(${(1-back(t*1.6))*300}px) rotate(${(1-ca)*-4}deg)`; bk.style.opacity=t<LOGO?ca:1-ease((t-LOGO)*4);
+  pages.forEach((p,i)=>{const f=flipT[i]; let ang=0;
+    if(f!==undefined&&t>=f){const a=(t-f)/(.55); ang=-180*io(a);}
+    p.style.transform=`rotateY(${ang}deg)`; p.style.zIndex=ang<-90?0:100-i; p.style.visibility=ang<=-179?"hidden":"visible";
+    p.style.boxShadow=ang<0&&ang>-180?`-${30*Math.sin(-ang*Math.PI/180)}px 20px 60px rgba(0,0,0,.35)`:"-10px 20px 50px rgba(0,0,0,.25)";});
+  const cs=C.caps.filter(c=>t>=eval(c.at)); const c=cs[cs.length-1], cp=$("#cap");
+  if(c&&t<LOGO){cp.innerHTML=c.t; const a=t-eval(c.at); cp.style.opacity=ease(a*4); cp.style.transform=`translateY(${(1-ease(a*4))*30}px)`;} else cp.style.opacity=0;
+  const ds=$("#disc"); ds.style.opacity=t>=flipT[0]+.6&&t<LOGO?ease((t-flipT[0]-.6)*3):0;
+  const lg=t-LOGO, L=$("#logo"); L.style.display=lg>0?"block":"none";
+  if(lg>0){L.style.opacity=ease(lg*3); $("#mk").style.transform=`scale(${back(lg*2)})`; $("#pl").style.strokeDashoffset=1-ease((lg-.2)/1);
+    [["#nm",.4],["#sl",.9],["#fr",1.5],["#url",2.0]].forEach(([s,d])=>{const e=$(s),x=ease((lg-d)*2.5);e.style.opacity=x;e.style.transform=`translateY(${(1-x)*40}px)`});}
+}
+window.render=render;
+</script></body></html>
