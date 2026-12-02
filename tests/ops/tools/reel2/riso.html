@@ -1,0 +1,118 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8">
+<!-- ريل «طباعة الريزو»: ورق بنقاط نصف تونية وحبرين (وردي للعربية، أزرق للإنكليزية) بانزياح طباعي خفيف.
+     جوال بواجهة مرسومة مبسّطة: ضغطة زر اللغة تقلب صفوف القائمة صفاً صفاً إلى الإنكليزية وتنعكس الاتجاه (يمين←يسار)،
+     ثم تطبيق المريض، ثم بطاقة الدليل الإنكليزي، ثم العودة للعربية ← الشعار. الإعداد في cfg.js (CFG) -->
+<style>
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-00FF}
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-latin-500-normal.woff2);font-weight:500;unicode-range:U+0000-00FF}
+@font-face{font-family:K;src:url(fntfiles/reem-kufi-arabic-600-normal.woff2);font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--pk:#ff48b0;--bl:#0078bf;--pp:#f4efe3;--ink:#23234a}
+html,body{width:1080px;height:1920px;overflow:clip;font-family:P,sans-serif;background:var(--pp);color:var(--ink)}
+#R{position:absolute;inset:0;overflow:hidden;background:var(--pp)}
+#dots{position:absolute;inset:-40px;background-image:radial-gradient(circle,rgba(255,72,176,.16) 3px,transparent 3.6px),radial-gradient(circle,rgba(0,120,191,.13) 3px,transparent 3.6px);background-size:26px 26px,26px 26px;background-position:0 0,13px 13px}
+#grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply}
+.m{mix-blend-mode:multiply}
+#cap{position:absolute;top:100px;left:60px;right:60px;text-align:center;font-size:64px;font-weight:700;line-height:1.35;z-index:10;color:var(--ink)}
+#cap b{color:var(--pk)}
+#cap i{font-style:normal;color:var(--bl)}
+#title{position:absolute;inset:0;display:grid;place-items:center;z-index:12}
+#title .w{position:absolute;left:0;right:0;text-align:center;font-weight:700;line-height:1}
+#t1{top:560px;font-family:K;font-size:330px;color:var(--pk)}
+#t2{top:930px;font-size:220px;color:var(--bl);direction:ltr;letter-spacing:-4px}
+#t3{top:1290px;font-size:64px;color:var(--ink)}
+#ph{position:absolute;left:170px;right:170px;top:470px;height:1120px;border:10px solid var(--bl);border-radius:80px;background:rgba(244,239,227,.92);overflow:hidden;z-index:5}
+#ph:after{content:"";position:absolute;top:22px;left:50%;width:150px;height:22px;margin-left:-75px;border-radius:20px;background:var(--bl);opacity:.85}
+.scr{position:absolute;inset:0;padding:90px 44px 40px}
+.row{position:relative;height:118px;margin-bottom:22px;perspective:900px}
+.row .f{position:absolute;inset:0;display:flex;align-items:center;gap:26px;padding:0 30px;border:5px solid var(--ink);border-radius:30px;background:#fffaf0;font-size:48px;font-weight:700;backface-visibility:hidden}
+.row .f.ar{direction:rtl}
+.row .f.en{direction:ltr;font-weight:700;letter-spacing:-.5px}
+.row .ic{flex:0 0 64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:38px}
+.f.ar .ic{background:var(--pk)}
+.f.en .ic{background:var(--bl)}
+.hd{height:150px;margin-bottom:34px}
+.hd .f{border:none;background:var(--pk);color:#fff;font-size:58px;justify-content:flex-start}
+.hd .f.en{background:var(--bl);font-size:50px;white-space:nowrap}
+.bt{height:110px;margin-top:40px}
+.bt .f{justify-content:center;border-style:dashed;font-size:44px;color:var(--ink)}
+#tap{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:10px solid var(--pk);z-index:9;opacity:0}
+#gd{position:absolute;left:150px;right:150px;top:640px;height:820px;background:var(--bl);border-radius:20px;z-index:8;color:#fff;padding:80px 70px;direction:ltr;opacity:0;box-shadow:24px 24px 0 var(--pk)}
+#gd .k{font-size:40px;opacity:.8;font-weight:500}
+#gd h3{font-size:110px;line-height:1.05;margin-top:40px}
+#gd .ln{height:14px;background:#fff;margin:50px 0;width:40%}
+#gd p{font-size:44px;line-height:1.45;font-weight:500}
+#gd .pdf{position:absolute;right:70px;bottom:70px;font-size:48px;font-weight:700;border:6px solid #fff;padding:8px 26px;border-radius:14px}
+#logo{position:absolute;inset:0;z-index:40;display:none;text-align:center;padding-top:520px;background:var(--pp)}
+#mk{width:240px;height:240px;margin:0 auto;border-radius:64px;background:#14b8a6;display:grid;place-items:center;box-shadow:16px 16px 0 var(--pk)}
+#nm{font-family:K;font-size:150px;margin-top:30px;color:#0d3b37}
+#sl{font-size:58px;margin-top:16px;font-weight:700}
+#fr{display:inline-block;margin-top:70px;background:var(--pk);color:#fff;font-size:52px;font-weight:700;padding:18px 44px;border-radius:16px}
+#url{font-size:48px;margin-top:44px;direction:ltr;font-weight:700;color:var(--bl)}
+</style></head><body><div id="R">
+<div id="dots"></div>
+<canvas id="grain" width="540" height="960" style="width:1080px;height:1920px"></canvas>
+<div id="title"><div class="w m" id="t1"></div><div class="w m" id="t2"></div><div class="w" id="t3"></div></div>
+<div id="cap"></div>
+<div id="ph"></div>
+<div id="tap"></div>
+<div id="gd"><div class="k"></div><h3></h3><div class="ln"></div><p></p><div class="pdf">PDF</div></div>
+<div id="logo"><div id="mk"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path id="pl" d="M2 12h4l2.5-6 4 12 3-9 2 3h4.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div><div id="nm">نبض</div><div id="sl"></div><div id="fr">🎁 جرّبوه مجاناً 14 يوماً</div><div id="url">nabd.sy</div></div>
+</div>
+<script src="cfg.js"></script>
+<script>
+const C=CFG,$=s=>document.querySelector(s),B=60/C.bpm,BAR=4*B;
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), back=x=>{x=Math.max(0,Math.min(1,x));const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}, cl=x=>Math.max(0,Math.min(1,x));
+// حبيبات الورق (ثابتة)
+(()=>{const g=$("#grain").getContext("2d"),d=g.createImageData(540,960);let s=11;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=215+(s%40);d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}g.putImageData(d,0,0);})();
+$("#t1").textContent=C.title[0]; $("#t2").textContent=C.title[1]; $("#t3").textContent=C.title[2];
+$("#gd .k").textContent=C.guide.k; $("#gd h3").innerHTML=C.guide.h; $("#gd p").textContent=C.guide.p; $("#sl").textContent=C.slogan;
+// الشاشات: كل صف = وجه عربي ووجه إنكليزي
+const ph=$("#ph");
+const S=C.screens.map(sc=>{const el=document.createElement("div");el.className="scr";
+  const items=[{cls:"hd",ic:"",ar:sc.hd[0],en:sc.hd[1]},...sc.rows.map(r=>({cls:"",ic:r[0],ar:r[1],en:r[2]})),{cls:"bt",ic:"",ar:"🌐 الإنكليزية",en:"🌐 العربية"}];
+  el.innerHTML=items.map(it=>`<div class="row ${it.cls}"><div class="f ar">${it.ic?`<span class="ic">${it.ic}</span>`:""}<span>${it.ar}</span></div><div class="f en">${it.ic?`<span class="ic">${it.ic}</span>`:""}<span>${it.en}</span></div></div>`).join("");
+  ph.appendChild(el); return {el,rows:[...el.querySelectorAll(".row")]};});
+// الخط الزمني بالبارات
+const T=k=>k*BAR, sc=C.sched; const TOTAL=T(sc.logo+sc.end);
+const flips=sc.flips.map(f=>({s:f[0],t:T(f[1])}));   // [رقم الشاشة، البار]
+const STAG=.11, DUR=.42;
+window.TOTAL=TOTAL;
+const rowFlipTimes=[]; flips.forEach(f=>S[f.s].rows.forEach((_,i)=>rowFlipTimes.push(f.t+.25+i*STAG)));
+window.EVENTS={bpm:C.bpm,total:TOTAL,taps:flips.map(f=>f.t),rowflips:rowFlipTimes,screen:T(sc.scr2),guide:T(sc.guide),title:T(sc.phone),logo:T(sc.logo)};
+function render(t){
+  const reg=Math.floor(t*8)%4; // انزياح طباعي متقطع
+  const tt=$("#title"), to=t<T(sc.phone)?1:1-ease((t-T(sc.phone))*3);
+  tt.style.opacity=to; tt.style.display=to<=0?"none":"grid";
+  $("#t1").style.transform=`translate(${[0,3,-2,1][reg]}px,${(1-back(t*1.4))*-400}px)`;
+  $("#t2").style.transform=`translate(${[2,-3,0,-1][reg]}px,${(1-back((t-.35)*1.4))*400}px)`;
+  $("#t3").style.opacity=ease((t-1.1)*2);
+  // الجوال
+  const pa=t-T(sc.phone), pOut=t>=T(sc.logo)?ease((t-T(sc.logo))*3):0;
+  ph.style.opacity=pa<0?0:1-pOut; ph.style.transform=`translateY(${(1-back(pa*1.6))*900+pOut*200}px) rotate(${[0,.25,-.2,.1][reg]}deg)`;
+  // الشاشة الحالية
+  const s2=t-T(sc.scr2);
+  S[0].el.style.transform=`translateX(${s2>0?-ease(s2*2.2)*800:0}px)`; S[1].el.style.transform=`translateX(${s2>0?(1-ease(s2*2.2))*800:800}px)`;
+  S.forEach((s,si)=>{const my=flips.filter(f=>f.s===si);
+    s.rows.forEach((r,i)=>{let n=0, ang=0;
+      my.forEach(f=>{const a=t-(f.t+.25+i*STAG); if(a>=DUR/2)n++; if(a>=0&&a<DUR){const p=a/DUR; ang=p<.5?p*180:(p-1)*180;}});
+      const en=n%2===1; const [fa,fe]=r.querySelectorAll(".f");
+      fa.style.display=en?"none":"flex"; fe.style.display=en?"flex":"none"; r.firstChild.parentNode.style.transform=`rotateX(${ang}deg)`;});});
+  // نقرة الإصبع على زر اللغة
+  const tp=$("#tap"); let tv=0;
+  flips.forEach(f=>{const a=t-f.t+.15; if(a>=0&&a<.6){tv=1-a/.6; const b=S[f.s].rows[S[f.s].rows.length-1].getBoundingClientRect(); tp.style.left=(b.left+b.width/2)+"px"; tp.style.top=(b.top+b.height/2)+"px"; tp.style.transform=`scale(${.5+a*1.2})`;}});
+  tp.style.opacity=tv;
+  // بطاقة الدليل
+  const g=$("#gd"), ga=t-T(sc.guide), ge=T(sc.guideEnd);
+  g.style.opacity=ga>0&&t<ge+.4?1-cl((t-ge)*3):0; g.style.transform=`translateY(${ga>0?(1-back(ga*2))*1200+cl((t-ge)*3)*1200:1200}px) rotate(${-3+[0,.3,-.3,.1][reg]}deg)`;
+  // العبارات
+  const cs=C.caps.filter(c=>t>=T(c.at)); const c=cs[cs.length-1], cp=$("#cap");
+  if(c&&t<T(sc.logo)){cp.innerHTML=c.t; const a=t-T(c.at); cp.style.opacity=ease(a*4); cp.style.transform=`translate(${[0,2,-2,1][reg]}px,${(1-ease(a*4))*30}px)`;} else cp.style.opacity=0;
+  const lg=t-T(sc.logo), L=$("#logo"); L.style.display=lg>0?"block":"none";
+  if(lg>0){L.style.opacity=ease(lg*3); $("#mk").style.transform=`scale(${back(lg*2)})`; $("#pl").style.strokeDashoffset=1-ease((lg-.2)/1);
+    [["#nm",.4],["#sl",.9],["#fr",1.5],["#url",2.0]].forEach(([s,d])=>{const e=$(s),x=ease((lg-d)*2.5);e.style.opacity=x;e.style.transform=`translateY(${(1-x)*40}px)`});}
+}
+window.render=render;
+</script></body></html>
