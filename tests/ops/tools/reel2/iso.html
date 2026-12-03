@@ -1,0 +1,115 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8">
+<!-- ريل «المجسّمات المتساوية القياس» (Isometric) ليلي: ساعة 9:00 مساءً ← إشعار «🌙 ملخص اليوم» بنصّه كما في التطبيق ←
+     أعمدة ثلاثية الأبعاد ترتفع لكل رقم (المعايَنون، الدخل، الغياب، مواعيد الغد) مع وسيلة إيضاح ← بطاقة الصفحة الرئيسية وتفعيل الإشعار ← الشعار.
+     الأرقام مثال توضيحي. الإعداد في cfg.js (CFG) -->
+<style>
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-latin-700-normal.woff2);font-weight:700;unicode-range:U+0000-00FF}
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-arabic-500-normal.woff2);font-weight:500}
+@font-face{font-family:P;src:url(fntfiles/ibm-plex-sans-arabic-latin-500-normal.woff2);font-weight:500;unicode-range:U+0000-00FF}
+@font-face{font-family:K;src:url(fntfiles/reem-kufi-arabic-600-normal.woff2);font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:clip;font-family:P,sans-serif;background:#161a36;color:#fff}
+#R{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#0f1230,#1d2250 60%,#262c63)}
+#grid{position:absolute;inset:0;opacity:.5}
+#cap{position:absolute;top:110px;left:60px;right:60px;text-align:center;font-size:66px;font-weight:700;line-height:1.35;z-index:10}
+#cap b{color:#ffd36e}
+#clk{position:absolute;left:0;right:0;top:640px;text-align:center;z-index:6}
+#clk .d{font-size:300px;font-weight:700;direction:ltr;line-height:1;letter-spacing:-6px;text-shadow:12px 12px 0 #3a3f86,24px 24px 0 #2b3070}
+#clk .d span{font-size:110px;letter-spacing:0;margin-left:20px}
+#moon{position:absolute;width:190px;height:190px;border-radius:50%;left:120px;top:380px;box-shadow:-46px 26px 0 0 #ffe3a3;z-index:5}
+#nt{position:absolute;left:60px;right:60px;top:640px;border-radius:44px;background:rgba(245,246,255,.96);color:#1b1f3b;padding:34px 38px;z-index:8;box-shadow:0 30px 80px rgba(0,0,0,.45);opacity:0}
+#nt .h{display:flex;align-items:center;gap:18px;font-size:32px;color:#6b6f8e}
+#nt .h i{width:58px;height:58px;border-radius:16px;background:#14b8a6;display:grid;place-items:center}
+#nt .h em{margin-inline-start:auto;font-style:normal}
+#nt b{display:block;font-size:46px;margin-top:20px}
+#nt p{font-size:40px;line-height:1.55;font-weight:500;margin-top:8px}
+#iso{position:absolute;inset:0;z-index:4}
+#leg{position:absolute;left:70px;right:70px;top:1500px;display:grid;grid-template-columns:1fr 1fr;gap:22px;z-index:6}
+#leg div{display:grid;grid-template-columns:40px 1fr;column-gap:18px;row-gap:4px;align-items:center;background:rgba(255,255,255,.07);border-radius:24px;padding:20px 24px;opacity:0}
+#leg i{flex:0 0 40px;height:40px;border-radius:10px}
+#leg span{font-size:32px;font-weight:500;color:#c8cbef;white-space:nowrap}
+#leg b{grid-column:1/3;font-size:50px;direction:rtl;white-space:nowrap}
+#ex{position:absolute;left:0;right:0;top:310px;text-align:center;font-size:32px;color:#9da1d6;opacity:0;z-index:6}
+#cd{position:absolute;left:70px;right:70px;top:620px;border-radius:40px;background:#fff;color:#1b1f3b;padding:40px;z-index:8;opacity:0;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#cd .top{display:flex;align-items:center;justify-content:space-between}
+#cd h3{font-size:48px}
+#cd label{display:flex;align-items:center;gap:14px;font-size:32px;color:#4a4f73;font-weight:500}
+#cd label u{width:52px;height:52px;border-radius:12px;border:4px solid #9aa0c4;display:grid;place-items:center;text-decoration:none;font-size:38px;color:#fff}
+#cd .st{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+#cd .st div{background:#f1f3fb;border-radius:24px;padding:26px 22px;text-align:center}
+#cd .st b{display:block;font-size:56px}
+#cd .st span{font-size:30px;color:#5c6185;font-weight:500}
+#tst{position:absolute;left:110px;right:110px;top:1420px;background:#1b1f3b;border:3px solid #14b8a6;border-radius:30px;padding:26px;text-align:center;font-size:38px;font-weight:700;z-index:9;opacity:0}
+#tap{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:9px solid #ffd36e;z-index:12;opacity:0}
+#logo{position:absolute;inset:0;z-index:40;display:none;text-align:center;padding-top:520px;background:linear-gradient(#0f1230,#1d2250 60%,#262c63)}
+#mk{width:240px;height:240px;margin:0 auto;border-radius:64px;background:#14b8a6;display:grid;place-items:center;box-shadow:14px 14px 0 #0d7f74,28px 28px 0 #0a5e57}
+#nm{font-family:K;font-size:150px;margin-top:40px}
+#sl{font-size:58px;margin-top:16px;font-weight:700}
+#fr{display:inline-block;margin-top:70px;background:#ffd36e;color:#1b1f3b;font-size:52px;font-weight:700;padding:18px 44px;border-radius:20px}
+#url{font-size:48px;margin-top:44px;direction:ltr;font-weight:700;color:#7ff0e3}
+</style></head><body><div id="R">
+<svg id="grid" width="1080" height="1920"></svg>
+<div id="moon"></div>
+<div id="clk"><div class="d"></div></div>
+<svg id="iso" width="1080" height="1920"></svg>
+<div id="leg"></div><div id="ex"></div>
+<div id="nt"><div class="h"><i><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-9 2 3h4.5"/></svg></i><span>نبض</span><em></em></div><b></b><p></p></div>
+<div id="cd"><div class="top"><h3></h3><label><u></u><span></span></label></div><div class="st"></div></div>
+<div id="tst"></div><div id="tap"></div>
+<div id="cap"></div>
+<div id="logo"><div id="mk"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path id="pl" d="M2 12h4l2.5-6 4 12 3-9 2 3h4.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div><div id="nm">نبض</div><div id="sl"></div><div id="fr">🎁 جرّبوه مجاناً 14 يوماً</div><div id="url">nabd.sy</div></div>
+</div>
+<script src="cfg.js"></script>
+<script>
+const C=CFG,$=s=>document.querySelector(s),B=60/C.bpm,BAR=4*B,T=k=>k*BAR,sc=C.sched;
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), back=x=>{x=Math.max(0,Math.min(1,x));const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}, cl=x=>Math.max(0,Math.min(1,x));
+// شبكة متساوية القياس في الخلفية
+(()=>{let h="";for(let k=-40;k<40;k++){const b=k*120;h+=`<line x1="${-200}" y1="${b-200*.577}" x2="1300" y2="${b+1300*.577}" stroke="rgba(160,170,255,.12)" stroke-width="2"/><line x1="-200" y1="${b+200*.577+800}" x2="1300" y2="${b-1300*.577+800}" stroke="rgba(160,170,255,.12)" stroke-width="2"/>`;}$("#grid").innerHTML=h;})();
+$("#clk .d").innerHTML=`9:00<span>م</span>`;
+$("#nt .h em").textContent=C.nt.when; $("#nt b").textContent=C.nt.title; $("#nt p").textContent=C.nt.body;
+$("#cd h3").textContent=C.nt.title; $("#cd label span").textContent=C.toggle; $("#tst").textContent=C.toast; $("#ex").textContent=C.ex; $("#sl").textContent=C.slogan;
+$("#cd .st").innerHTML=C.bars.map(b=>`<div><b>${b.v}</b><span>${b.l}</span></div>`).join("");
+$("#leg").innerHTML=C.bars.map(b=>`<div><i style="background:${b.c[0]}"></i><span>${b.l}</span><b>${b.v}</b></div>`).join("");
+const legs=[...document.querySelectorAll("#leg div")];
+// إسقاط متساوي القياس
+const OX=820,OY=1010,P=(x,y,z)=>[OX+(x-y)*.866,OY+(x+y)*.5-z];
+const pts=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ");
+const plateT=T(sc.plate), riseT=C.bars.map((_,i)=>T(sc.rise+i*sc.step));
+const TOTAL=T(sc.logo+sc.end);
+window.TOTAL=TOTAL; window.EVENTS={bpm:C.bpm,total:TOTAL,notif:T(sc.notif),plate:plateT,rises:riseT,card:T(sc.card),tap:T(sc.tap),logo:T(sc.logo)};
+function isoScene(t){
+  const pa=ease((t-plateT)*2), out=t>=T(sc.card)?ease((t-T(sc.card))*3):0; if(pa<=0){$("#iso").innerHTML="";return;}
+  const Y2=(C.bars.length-1)*230+110, dz=(1-pa)*-300-out*400;
+  let h=`<g opacity="${pa*(1-out)}"><polygon points="${pts([P(-110,-110,dz),P(110,-110,dz),P(110,Y2,dz),P(-110,Y2,dz)])}" fill="#2f3577" stroke="#5a62b8" stroke-width="3"/>`;
+  C.bars.forEach((b,i)=>{const a=t-riseT[i]; if(a<0)return; const H=b.h*back(a*1.6)+0; const cx=0, cy=i*230, s=70;
+    const z0=dz, z1=dz+Math.max(4,H);
+    const top=[P(cx-s,cy-s,z1),P(cx+s,cy-s,z1),P(cx+s,cy+s,z1),P(cx-s,cy+s,z1)];
+    const fx=[P(cx+s,cy-s,z0),P(cx+s,cy+s,z0),P(cx+s,cy+s,z1),P(cx+s,cy-s,z1)];
+    const fy=[P(cx-s,cy+s,z0),P(cx+s,cy+s,z0),P(cx+s,cy+s,z1),P(cx-s,cy+s,z1)];
+    h+=`<polygon points="${pts(fx)}" fill="${b.c[2]}"/><polygon points="${pts(fy)}" fill="${b.c[1]}"/><polygon points="${pts(top)}" fill="${b.c[0]}"/>`;});
+  $("#iso").innerHTML=h+"</g>";
+}
+function render(t){
+  const ti=t<T(sc.notif)?1:1-ease((t-T(sc.notif))*3);
+  $("#clk").style.opacity=ti*ease(t*2.5); $("#clk").style.transform=`translateY(${(1-back(t*1.5))*200}px)`;
+  $("#moon").style.opacity=ease(t*1.5)*(t<T(sc.plate)?1:.35); $("#moon").style.transform=`translateY(${(1-ease(t*.8))*120}px)`;
+  const n=$("#nt"), na=t-T(sc.notif), no=t>=T(sc.plate)?ease((t-T(sc.plate))*3):0;
+  n.style.opacity=na>0?ease(na*4)*(1-no):0; n.style.transform=`translateY(${na>0?(1-back(na*2))*-500-no*300:-500}px)`;
+  isoScene(t);
+  const lo=t>=T(sc.card)?1-ease((t-T(sc.card))*3):1;
+  legs.forEach((d,i)=>{const a=t-riseT[i]-.2; d.style.opacity=a>0?ease(a*3)*lo:0; d.style.transform=`translateY(${a>0?(1-ease(a*3))*40:40}px)`;});
+  $("#ex").style.opacity=t>riseT[0]&&t<T(sc.card)+.3?ease((t-riseT[0])*2)*lo:0;
+  const c=$("#cd"), ca=t-T(sc.card), co=t>=T(sc.logo)?ease((t-T(sc.logo))*3):0;
+  c.style.opacity=ca>0?ease(ca*3)*(1-co):0; c.style.transform=`translateY(${ca>0?(1-back(ca*2))*700:700}px) scale(${1-co*.1})`;
+  const on=t>=T(sc.tap)+.1, u=$("#cd label u"); u.style.background=on?"#14b8a6":"transparent"; u.style.borderColor=on?"#14b8a6":"#9aa0c4"; u.textContent=on?"✓":"";
+  const tp=$("#tap"), ta=t-T(sc.tap)+.2; if(ta>=0&&ta<.6){const r=u.getBoundingClientRect(); tp.style.left=(r.left+r.width/2)+"px"; tp.style.top=(r.top+r.height/2)+"px"; tp.style.opacity=1-ta/.6; tp.style.transform=`scale(${.5+ta*1.3})`;} else tp.style.opacity=0;
+  const ts=$("#tst"), sa=t-T(sc.tap)-.2; ts.style.opacity=sa>0&&t<T(sc.logo)?ease(sa*4)*(1-cl((t-T(sc.logo)+.4)*3)):0; ts.style.transform=`translateY(${sa>0?(1-ease(sa*4))*60:60}px)`;
+  const cs=C.caps.filter(c=>t>=T(c.at)); const cc=cs[cs.length-1], cp=$("#cap");
+  if(cc&&t<T(sc.logo)){cp.innerHTML=cc.t; const a=t-T(cc.at); cp.style.opacity=ease(a*4); cp.style.transform=`translateY(${(1-ease(a*4))*30}px)`;} else cp.style.opacity=0;
+  const lg=t-T(sc.logo), Lg=$("#logo"); Lg.style.display=lg>0?"block":"none";
+  if(lg>0){Lg.style.opacity=ease(lg*3); $("#mk").style.transform=`scale(${back(lg*2)})`; $("#pl").style.strokeDashoffset=1-ease((lg-.2)/1);
+    [["#nm",.4],["#sl",.9],["#fr",1.5],["#url",2.0]].forEach(([s,d])=>{const e=$(s),x=ease((lg-d)*2.5);e.style.opacity=x;e.style.transform=`translateY(${(1-x)*40}px)`});}
+}
+window.render=render;
+</script></body></html>
